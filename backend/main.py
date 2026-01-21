@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from schemas import ReviewIn, ReviewOut, ReviewUpdate
-from db import get_all_reviews, get_review, create_new_review, edit_review
+from db import get_all_reviews, get_review, create_new_review, edit_review, delete_review
 
 app = FastAPI()
 
@@ -34,3 +34,10 @@ def endpoint_edit_review(review_id: int, review_update: ReviewUpdate) -> ReviewO
     if not review:
         raise HTTPException(status_code=404, detail="Review not found")
     return review
+
+@app.delete("/api/reviews/{review_id}")
+def endpoint_delete_review(review_id: int):
+    deleted = delete_review(review_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="review gone")
+    return deleted

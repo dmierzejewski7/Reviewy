@@ -76,3 +76,15 @@ def edit_review(review_id: int, review_update: ReviewUpdate) -> ReviewOut | None
             description=review.description,
             date_posted=review.date_posted,
         )
+# DELEETE - delete review
+def delete_review(review_id: int) -> bool:
+    with SessionLocal() as db:
+        stmt = select(DBReview).where(DBReview.review_id == review_id)
+        review = db.scalar(stmt)
+
+        if review is None:
+            return False
+
+        db.delete(review)
+        db.commit()
+        return True
