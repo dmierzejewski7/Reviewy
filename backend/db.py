@@ -9,6 +9,7 @@ engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(engine)
 
 
+# GET all reviews
 def get_all_reviews() -> list[ReviewOut]:
     reviews = []
     with SessionLocal() as db:
@@ -19,6 +20,7 @@ def get_all_reviews() -> list[ReviewOut]:
         return reviews
 
 
+# GET review by id
 def get_review(review_id: int) -> ReviewOut | None:
     with SessionLocal() as db:
         stmt = select(DBReview).where(DBReview.review_id == review_id)
@@ -31,6 +33,46 @@ def get_review(review_id: int) -> ReviewOut | None:
             game_id=review.game_id,
             rating=review.rating,
             description=review.description,
-            date_posted=review.date_posted
+            date_posted=review.date_posted,
+        )
 
+
+# POST new review
+def create_new_review(review_in: ReviewIn) -> ReviewOut:
+    with SessionLocal() as db:
+        review_model = DBReview(**review_in.model_dump())
+        db.add(review_model)
+        db.commit()
+        db.refresh(review_model)
+    if review_model is not None:
+        return ReviewOut(
+            review_id=review_model.review_id,
+            game_id=review_model.game_id,
+            rating=review_model.rating,
+            description=review_model.description,
+            date_posted=review_model.date_posted,
+        )
+
+
+# PUT - update review
+def edit_review(review_id: int, review_update: ReviewUpdate) -> ReviewOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBReview).where(DBReview.review_id == review_id)
+        review = db.scalar(stmt)
+
+        if review is None:
+            return None
+
+        review.rating = review_update.rating
+        review.description = review_update.description
+
+        db.commit()
+        db.refresh(review)
+
+        return ReviewOut(
+            review_id=review.review_id,
+            game_id=review.game_id,
+            rating=review.rating,
+            description=review.description,
+            date_posted=review.date_posted,
         )

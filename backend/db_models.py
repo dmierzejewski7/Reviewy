@@ -12,4 +12,4 @@ class DBReview(Base):
     game_id: Mapped[int] = mapped_column()
     rating: Mapped[int] = mapped_column()
     description: Mapped[str] = mapped_column()
-    date_posted: Mapped[date] = mapped_column()
+    date_posted: Mapped[date] = mapped_column(default=date.today)

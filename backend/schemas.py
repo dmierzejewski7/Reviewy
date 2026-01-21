@@ -17,5 +17,5 @@ class ReviewOut(BaseModel):
 
 
 class ReviewUpdate(BaseModel):
-    rating: int | None = None
-    description: str | None = None
+    rating: int
+    description: str

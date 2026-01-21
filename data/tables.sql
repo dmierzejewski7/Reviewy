@@ -5,7 +5,7 @@ CREATE TABLE reviews(
     game_id INT,
     rating INT,
     description VARCHAR(255),
-    date_posted DATE DEFAULT CURRENT_DATE
+    date_posted DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
 INSERT INTO reviews (game_id, rating, description)
