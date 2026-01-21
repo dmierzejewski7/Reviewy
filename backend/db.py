@@ -17,3 +17,20 @@ def get_all_reviews() -> list[ReviewOut]:
         for db_review in db_reviews:
             reviews.append(db_review)
         return reviews
+
+
+def get_review(review_id: int) -> ReviewOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBReview).where(DBReview.review_id == review_id)
+        review = db.scalar(stmt)
+
+        if review is None:
+            return None
+        return ReviewOut(
+            review_id=review.review_id,
+            game_id=review.game_id,
+            rating=review.rating,
+            description=review.description,
+            date_posted=review.date_posted
+
+        )
