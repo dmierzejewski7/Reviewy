@@ -1,9 +1,17 @@
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
 from schemas import ReviewIn, ReviewOut, ReviewUpdate
 from db import get_all_reviews, get_review, create_new_review, edit_review, delete_review
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 # GET all reviews
 @app.get("/api/reviews")
