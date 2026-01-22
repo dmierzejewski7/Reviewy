@@ -2,7 +2,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
 from schemas import ReviewIn, ReviewOut, ReviewUpdate
 from db import get_all_reviews, get_review, create_new_review, edit_review, delete_review
-from api import get_api_game_title
+from api import get_api_game_title, get_api_games_searched
 
 app = FastAPI()
 
@@ -14,15 +14,23 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+
 # GET all reviews
 @app.get("/api/reviews")
 def endpoint_get_reviews() -> list[ReviewOut]:
     return get_all_reviews()
 
-#GET API game name
+
+# GET API game name
 @app.get("/api/game_title")
 async def endpoint_get_game_title(game_id: int) -> str:
-    return {"title": get_api_game_title(game_id)}
+    return await get_api_game_title(game_id)
+
+
+# GET game search
+@app.get("/api/games/search")
+async def endpoint_get_games_searched(search_query: str) -> list:
+    return await get_api_games_searched(search_query)
 
 
 # GET review by id
@@ -48,6 +56,7 @@ def endpoint_edit_review(review_id: int, review_update: ReviewUpdate) -> ReviewO
     if not review:
         raise HTTPException(status_code=404, detail="Review not found")
     return review
+
 
 @app.delete("/api/reviews/{review_id}")
 def endpoint_delete_review(review_id: int):
