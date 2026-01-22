@@ -1,5 +1,9 @@
 import { useEffect } from "react"
 import { useState } from "react"
+import { Link } from "react-router-dom"
+
+import StarRating from "../components/StarRating"
+import DeleteReview from "../components/DeleteReview"
 
 function Home() {
     const [reviews, setReviews] = useState([])
@@ -27,7 +31,7 @@ function Home() {
                 for(let i = 0; i < data.length; i++) {
                     data[i].game_title = await loadGame(data[i].game_id)
                 }
-                
+
                 setReviews(data)
             }
             catch(error) {
@@ -40,8 +44,21 @@ function Home() {
 
     return (
         <>
-            {reviews.map((review) => 
-                <h1>{review.game_title}</h1>
+                {reviews.map((review) =>
+                <div key={review.review_id}>
+                    <Link to={`/${review.review_id}/EditReview`}>
+                        <button>Edit</button>
+                    </Link>
+                    <DeleteReview review_id={review.review_id} reviews={reviews} setReviews={setReviews} ></DeleteReview>
+                    <h1>{review.game_title}</h1>
+
+                    <StarRating />
+                    <div>
+                        <div>{review.description}</div>
+                        <div>{review.date_posted}</div>
+                    </div>
+            </div>
+
             )}
         </>
     )
