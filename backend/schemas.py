@@ -19,3 +19,11 @@ class ReviewOut(BaseModel):
 class ReviewUpdate(BaseModel):
     rating: int
     description: str
+
+
+class GameOut(BaseModel):
+    game_id: int
+    name: str
+    metacritic: int | None = None
+    released: date | None = None
+    background_image: str | None = None
