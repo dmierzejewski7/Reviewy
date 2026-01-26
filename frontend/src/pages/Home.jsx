@@ -1,69 +1,73 @@
-import { useEffect } from "react"
-import { useState } from "react"
-import { Link } from "react-router-dom"
+import { useEffect } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
-import StarRating from "../components/StarRating"
-import DeleteReview from "../components/DeleteReview"
+import StarRating from "../components/StarRating";
+import DeleteReview from "../components/DeleteReview";
 
 function Home() {
-    const [reviews, setReviews] = useState([])
+  const [reviews, setReviews] = useState([]);
 
-    useEffect(() => {
-        async function loadGame(game_id) {
-            try {
-                const response = await fetch(`http://localhost:8000/api/game/${game_id}`)
-                if(!response.ok) throw new Error(`Unable to fetch game data. Game ID: ${game_id}`)
-                const data = await response.json()
-                return data.name
-            }
-            catch(error) {
-                console.error(error)
-            }
+  useEffect(() => {
+    async function loadGame(game_id) {
+      try {
+        const response = await fetch(
+          `http://localhost:8000/api/game/${game_id}`,
+        );
+        if (!response.ok)
+          throw new Error(`Unable to fetch game data. Game ID: ${game_id}`);
+        const data = await response.json();
+        return data.name;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    async function loadReviews() {
+      try {
+        const response = await fetch("http://localhost:8000/api/reviews");
+        if (!response.ok) throw new Error("Unable to fetch review data");
+        const data = await response.json();
+
+        for (let i = 0; i < data.length; i++) {
+          data[i].game_title = await loadGame(data[i].game_id);
         }
 
-        async function loadReviews() {
-            try{
-                const response = await fetch("http://localhost:8000/api/reviews")
-                if(!response.ok) throw new Error("Unable to fetch review data")
-                const data = await response.json()
+        setReviews(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
 
-                for(let i = 0; i < data.length; i++) {
-                    data[i].game_title = await loadGame(data[i].game_id)
-                }
+    loadReviews();
+  }, []);
 
-                setReviews(data)
-            }
-            catch(error) {
-                console.error(error)
-            }
-        }
+  return (
+    <>
+      <Link to={"/AddReview"}>
+        <button>Add</button>
+      </Link>
+      {reviews.map((review) => (
+        <div key={review.review_id}>
+          <Link to={`/${review.review_id}/EditReview`}>
+            <button>Edit</button>
+          </Link>
+          <DeleteReview
+            review_id={review.review_id}
+            reviews={reviews}
+            setReviews={setReviews}
+          ></DeleteReview>
+          <h1>{review.game_title}</h1>
 
-        loadReviews()
-    }, [])
-
-    return (
-        <>
-            <Link to={'/AddReview'}>
-                <button>Add</button>
-            </Link>
-            {reviews.map((review) =>
-            <div key={review.review_id}>
-                <Link to={`/${review.review_id}/EditReview`}>
-                    <button>Edit</button>
-                </Link>
-                <DeleteReview review_id={review.review_id} reviews={reviews} setReviews={setReviews} ></DeleteReview>
-                <h1>{review.game_title}</h1>
-
-                <StarRating />
-                <div>
-                    <div>{review.description}</div>
-                    <div>{review.date_posted}</div>
-                </div>
-            </div>
-
-            )}
-        </>
-    )
+          <StarRating value={review.rating} />
+          <div>
+            <div>{review.description}</div>
+            <div>{review.date_posted}</div>
+          </div>
+        </div>
+      ))}
+    </>
+  );
 }
 
-export default Home
+export default Home;

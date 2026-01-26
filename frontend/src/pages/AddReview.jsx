@@ -1,5 +1,6 @@
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import StarRating from "../components/StarRating";
 
 function AddReview() {
   const navigate = useNavigate();
@@ -67,14 +68,20 @@ function AddReview() {
       <Link to="/">
         <button>Back</button>
       </Link>
+      <input
+        type="text"
+        placeholder="search game"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+      <button onClick={searchGames}>Search</button>
 
       <div>
-        <input
-          type="text"
-          placeholder="search game"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+        <StarRating
+          value={review.rating}
+          onChange={(rating) => setReview({ ...review, rating })}
         />
+
         <button onClick={searchGames}>Search</button>
 
         {results && results.length === 0 && <div>No Games Found</div>}
