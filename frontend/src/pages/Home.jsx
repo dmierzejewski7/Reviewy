@@ -11,8 +11,7 @@ function Home() {
     useEffect(() => {
         async function loadGame(game_id) {
             try {
-                const key = "a1fd8a3565204209a438b48182058a06"
-                const response = await fetch(`https://api.rawg.io/api/games/${game_id}?key=${key}`)
+                const response = await fetch(`http://localhost:8000/api/game/${game_id}`)
                 if(!response.ok) throw new Error(`Unable to fetch game data. Game ID: ${game_id}`)
                 const data = await response.json()
                 return data.name
@@ -44,19 +43,22 @@ function Home() {
 
     return (
         <>
-                {reviews.map((review) =>
-                <div key={review.review_id}>
-                    <Link to={`/${review.review_id}/EditReview`}>
-                        <button>Edit</button>
-                    </Link>
-                    <DeleteReview review_id={review.review_id} reviews={reviews} setReviews={setReviews} ></DeleteReview>
-                    <h1>{review.game_title}</h1>
+            <Link to={'/AddReview'}>
+                <button>Add</button>
+            </Link>
+            {reviews.map((review) =>
+            <div key={review.review_id}>
+                <Link to={`/${review.review_id}/EditReview`}>
+                    <button>Edit</button>
+                </Link>
+                <DeleteReview review_id={review.review_id} reviews={reviews} setReviews={setReviews} ></DeleteReview>
+                <h1>{review.game_title}</h1>
 
-                    <StarRating />
-                    <div>
-                        <div>{review.description}</div>
-                        <div>{review.date_posted}</div>
-                    </div>
+                <StarRating />
+                <div>
+                    <div>{review.description}</div>
+                    <div>{review.date_posted}</div>
+                </div>
             </div>
 
             )}

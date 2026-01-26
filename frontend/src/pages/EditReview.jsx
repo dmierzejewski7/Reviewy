@@ -1,30 +1,75 @@
-import { useParams } from "react-router-dom"
+import { useParams, Link } from "react-router-dom"
 import { useState, useEffect } from "react";
 
 function EditReview() {
   const { review_id } = useParams();
   const [ review, setReview ] = useState(null);
 
-    useEffect(() => {
-      async function getReviewById() {
-        try {
-          const url = `http://localhost:8000/api/reviews/${review_id}`
-          const response = await fetch(url);
-          if(!response.ok) throw new Error("Failed to fetch review");
-          const data = await response.json();
-          setReview(data);
+  useEffect(() => {
+    async function getReviewById() {
+      try {
+        const url = `http://localhost:8000/api/reviews/${review_id}`
+        const response = await fetch(url);
+        if(!response.ok) throw new Error("Failed to fetch review");
+        const data = await response.json();
+        setReview(data);
+        return data;
 
-        } catch (err) {
-          console.error(err);
-        }
+      } catch (err) {
+        console.error(err);
       }
-      getReviewById();
-      console.log(review);
-    }, [review_id])
+    }
+    getReviewById()
+  }, [review_id])
+
+  async function putReview() {
+    try{
+      const url = `http://localhost:8000/api/reviews/${review_id}`
+      const response = await fetch(
+        url,
+        {
+          method: 'PUT',
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            "rating": review.rating,
+            "description": review.description
+          })
+        }
+      )
+      if(!response.ok) throw new Error("Unable to make put request")
+    }
+    catch(error) { console.error(error) }
+  }
+
+  function setDescription(e) {
+    review.description = e.target.value
+  }
 
   return (
     <>
-        {review_id}
+      <Link to='/'>
+        <button>Back</button>
+      </Link>
+      {
+        review == null &&
+        <div>
+          Failed to fetch review
+        </div>
+      }
+      {
+        review != null &&
+        <div>
+          <h3>Game: {review.game_id}</h3>
+          <h3>Rating: {review.rating}</h3>
+          <div>
+            <h3>Review:</h3>
+            <textarea name="review" id="review" defaultValue={review.description} onChange={setDescription}></textarea>
+          </div>
+          <button onClick={putReview}>Submit</button>
+        </div>
+      }
     </>
   )
 }
