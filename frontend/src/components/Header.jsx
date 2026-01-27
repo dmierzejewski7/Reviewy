@@ -1,8 +1,6 @@
 function Header() {
     return (
-        <>
-            <h1>Header</h1>
-        </>
+        <img src="public/reviewy.png" />
     )
 }
 

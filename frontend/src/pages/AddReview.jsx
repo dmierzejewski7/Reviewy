@@ -1,17 +1,14 @@
-import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import StarRating from "../components/StarRating";
 
 function AddReview() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [results, setResults] = useState(null);
-
-  const [review, setReview] = useState({
-    game_id: "",
-    rating: 0,
-    description: "",
-  });
+  const [debounceSearch, setDebounceSearch] = useState();
+  const [review, setReview] = useState(null);
+  const [game, setGame] = useState(null)
 
   async function searchGames() {
     try {
@@ -21,8 +18,11 @@ function AddReview() {
       if (!response.ok) throw new Error("Failed to search games");
 
       const data = await response.json();
-
-      setResults(data);
+      
+      setResults(data.filter(function callback(game, index) {
+        if(index < 8)
+          return game
+      }));
     } catch (err) {
       console.error(err);
       setResults([]);
@@ -52,7 +52,14 @@ function AddReview() {
   }
 
   function pickGame(game) {
-    setReview({ ...review, game_id: game.game_id });
+    setReview({ 
+      game_id: game.game_id,
+      rating: 0,
+      description: ""
+    });
+    setGame(game)
+    setSearch("")
+    setResults(null)
   }
 
   function setDescription(e) {
@@ -63,30 +70,39 @@ function AddReview() {
     setReview({ ...review, rating: e.target.value });
   }
 
+  useEffect(() => {
+    if(search == "") return
+    const searchHandler = setTimeout(() => {
+      setDebounceSearch(searchGames)
+    }, 1000)
+
+    return () => {
+      clearTimeout(searchHandler)
+    }
+  }, [search])
+
   return (
     <>
       <Link to="/">
         <button>Back</button>
       </Link>
-      <input
-        type="text"
-        placeholder="search game"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
-      <button onClick={searchGames}>Search</button>
+      <h1>Add New Review</h1>
 
+      {!game && 
       <div>
-        <StarRating
-          value={review.rating}
-          onChange={(rating) => setReview({ ...review, rating })}
+        <label htmlFor="gameSearchBar">Title: </label>
+        <input
+          type="text"
+          placeholder="search game"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          id="gameSearchBar"
         />
-
-        <button onClick={searchGames}>Search</button>
-
-        {results && results.length === 0 && <div>No Games Found</div>}
       </div>
+      }
 
+      
+      {results && results.length === 0 && <div>No Games Found</div>}
       {results && results.length > 0 && (
         <div>
           <h3>Select a game:</h3>
@@ -98,20 +114,18 @@ function AddReview() {
         </div>
       )}
 
-      {review.game_id && (
+      {game && (
         <div>
-          <h3>Game: {review.game_id}</h3>
-
           <div>
-            <h3>Rating:</h3>
-            <input
-              type="number"
-              min="0"
-              max="5"
-              value={review.rating}
-              onChange={setRating}
-            />
+            <h3>Game: {game.name}</h3>
+            <button onClick={() => setGame(null)}>X</button>
           </div>
+          
+
+          <StarRating
+            value={review.rating}
+            onChange={(rating) => setReview({ ...review, rating })}
+          />
 
           <div>
             <h3>Review:</h3>
