@@ -17,7 +17,7 @@ function Home() {
         if (!response.ok)
           throw new Error(`Unable to fetch game data. Game ID: ${game_id}`);
         const data = await response.json();
-        return data.name;
+        return data;
       } catch (error) {
         console.error(error);
       }
@@ -30,7 +30,10 @@ function Home() {
         const data = await response.json();
 
         for (let i = 0; i < data.length; i++) {
-          data[i].game_title = await loadGame(data[i].game_id);
+          let game = await loadGame(data[i].game_id)
+          data[i].game_title = game.name;
+          data[i].game_published = game.released;
+          data[i].background_image = game.background_image;
         }
 
         setReviews(data);
@@ -44,26 +47,59 @@ function Home() {
 
   return (
     <>
-      <Link to={"/AddReview"}>
+      {/* Add Review Button */}
+      <Link className="bg-blue-600 border border-gray-300 border-t-2 rounded-xl p-3 text-gray-50 font-semibold" to={"/AddReview"}>
         <button>Add</button>
+
       </Link>
       {reviews.map((review) => (
         <div key={review.review_id}>
-          <Link to={`/${review.review_id}/EditReview`}>
-            <button>Edit</button>
-          </Link>
-          <DeleteReview
-            review_id={review.review_id}
-            reviews={reviews}
-            setReviews={setReviews}
-          ></DeleteReview>
-          <h1>{review.game_title}</h1>
 
-          <StarRating value={review.rating} />
-          <div>
-            <div>{review.description}</div>
-            <div>{review.date_posted}</div>
+          {/* Entire review container */}
+          <div
+            className="m-5 min-h-[300px] bg-cover bg-center rounded-xl p-4"
+            style={{ backgroundImage: `url(${review.background_image})`}}
+          >
+
+          <div className="flex justify-end">
+
+              {/* Edit Button */}
+              <Link className="w-10 h-10 bg-yellow-100 border border-gray-300 border-t-2 rounded-xl bg-gray-700 font-semibold m-1 text-xs flex items-center justify-center" to={`/${review.review_id}/EditReview`}>
+                <button>Edit</button>
+              </Link>
+
+              {/* Delete Review Button */}
+              <DeleteReview
+                review_id={review.review_id}
+                reviews={reviews}
+                setReviews={setReviews}
+              ></DeleteReview>
+            </div>
+
+            {/* Game Title & Game Publish Date Container */}
+            <div className="flex items-center gap-2">
+              <h1 className="bg-blue-100/70 rounded-md inline-block p-2 text-2xl font-semibold">{review.game_title}</h1>
+
+              {/* Published Date Container */}
+              <div className="flex flex-col bg-blue-100/70 rounded-md inline-block p-2">
+               <div className="text-xs italic">Released:</div>
+               <div>{review.game_published}</div>
+              </div>
+
+            </div>
+
+            {/* Game Details */}
+            <StarRating value={review.rating} />
+
+            {/* Review Description & Review Published Date Container */}
+            <div className="bg-blue-100/70 rounded-md inline-block p-2">
+              <div>{review.description}</div>
+              <div>Last Edited: {review.date_posted}</div>
+            </div>
+
           </div>
+
+
         </div>
       ))}
     </>

@@ -66,6 +66,7 @@ function EditReview() {
               id="review"
               defaultValue={review.description}
               onChange={setDescription}
+              maxLength="255"
             ></textarea>
           </div>
           <button onClick={putReview}>Submit</button>
