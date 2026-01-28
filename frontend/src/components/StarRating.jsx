@@ -1,6 +1,6 @@
 function StarRating({ value = 0, onChange, max = 5 }) {
   return (
-    <div className="bg-blue-100/70 rounded-md w-fit m-2" >
+    <div className="bg-blue-100/70 rounded-md w-fit m-2 text-3xl" >
       {[...Array(max)].map((_, i) => {
         const ratingValue = i + 1;
         const isActive = ratingValue <= value;
@@ -10,7 +10,6 @@ function StarRating({ value = 0, onChange, max = 5 }) {
               onClick={() => onChange && onChange(ratingValue)}
               style={{
                 cursor: onChange ? "pointer" : "default",
-                fontSize: "24px",
                 color: isActive ? "gold" : "gray",
               }}
             >

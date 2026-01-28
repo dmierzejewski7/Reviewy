@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 import StarRating from "../components/StarRating";
 import DeleteReview from "../components/DeleteReview";
+import Metacritic from "../components/Metacritic";
 
 function Home() {
   const [reviews, setReviews] = useState(null);
@@ -34,6 +35,7 @@ function Home() {
           data[i].game_title = game.name;
           data[i].game_published = game.released;
           data[i].background_image = game.background_image;
+          data[i].metacritic = game.metacritic;
         }
 
         setReviews(data);
@@ -78,25 +80,30 @@ function Home() {
 
             {/* Game Title & Game Publish Date Container */}
             <div className="flex items-center gap-2">
-              <h1 className="bg-blue-100/70 rounded-md inline-block p-2 text-2xl font-semibold">{review.game_title}</h1>
+
+              <h1 className="bg-blue-100/70 rounded-md inline-block p-2 text-3xl font-semibold max-w-[80%]">{review.game_title}</h1>
 
               {/* Published Date Container */}
               <div className="flex flex-col bg-blue-100/70 rounded-md inline-block p-2">
                <div className="text-xs italic">Released:</div>
-               <div>{review.game_published}</div>
+               <div className="text-xs">{review.game_published}</div>
               </div>
 
             </div>
 
-            {/* Game Details */}
-            <StarRating value={review.rating} />
-
-            {/* Review Description & Review Published Date Container */}
-            <div className="bg-blue-100/70 rounded-md inline-block p-2">
-              <div>{review.description}</div>
-              <div>Last Edited: {review.date_posted}</div>
+            {/* Review Details */}
+            <div className="flex items-center">
+              <StarRating value={review.rating} />
+              <Metacritic metacritic={review.metacritic} />
             </div>
 
+            {/* Review Description */}
+            <div className="bg-blue-100/70 rounded-md inline-block p-2">{review.description}</div>
+
+            {/* Review Date */}
+            <div className="flex justify-end">
+              <div className="bg-blue-100/70 rounded-md inline-block p-2 m-2 italic">Last Edited: {review.date_posted}</div>
+            </div>
           </div>
 
 
