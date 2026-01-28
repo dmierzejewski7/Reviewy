@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import StarRating from "../components/StarRating";
+import Review from "../components/Review";
 
 function AddReview() {
   const navigate = useNavigate();
@@ -8,7 +9,6 @@ function AddReview() {
   const [results, setResults] = useState(null);
   const [debounceSearch, setDebounceSearch] = useState();
   const [review, setReview] = useState(null);
-  const [game, setGame] = useState(null)
 
   async function searchGames() {
     try {
@@ -25,7 +25,7 @@ function AddReview() {
       }));
     } catch (err) {
       console.error(err);
-      setResults([]);
+      setResults(null);
     }
   }
 
@@ -41,33 +41,12 @@ function AddReview() {
           game_id: Number(review.game_id),
         }),
       });
-
       if (!response.ok) throw new Error("Unable to make post request");
-
-      const created = await response.json();
+      
       navigate("/");
     } catch (error) {
       console.error(error);
     }
-  }
-
-  function pickGame(game) {
-    setReview({ 
-      game_id: game.game_id,
-      rating: 0,
-      description: ""
-    });
-    setGame(game)
-    setSearch("")
-    setResults(null)
-  }
-
-  function setDescription(e) {
-    setReview({ ...review, description: e.target.value });
-  }
-
-  function setRating(e) {
-    setReview({ ...review, rating: e.target.value });
   }
 
   useEffect(() => {
@@ -88,7 +67,7 @@ function AddReview() {
       </Link>
       <h1>Add New Review</h1>
 
-      {!game && 
+      {!review && 
       <div>
         <label htmlFor="gameSearchBar">Title: </label>
         <input
@@ -108,33 +87,31 @@ function AddReview() {
           <h3>Select a game:</h3>
           {results.map((g) => (
             <div key={g.game_id}>
-              <button onClick={() => pickGame(g)}>{g.name}</button>
+              <button onClick={() => {
+                setReview({ 
+                  game_id: g.game_id,
+                  rating: 0,
+                  description: "",
+                  date_posted: null
+                })
+                setSearch("")
+                setResults(null)
+              }}>{g.name}</button>
             </div>
           ))}
         </div>
       )}
-
-      {game && (
-        <div>
-          <div>
-            <h3>Game: {game.name}</h3>
-            <button onClick={() => setGame(null)}>X</button>
-          </div>
-          
-
-          <StarRating
-            value={review.rating}
-            onChange={(rating) => setReview({ ...review, rating })}
-          />
-
-          <div>
-            <h3>Review:</h3>
-            <textarea value={review.description} onChange={setDescription} />
-          </div>
-
-          <button onClick={postReview}>Submit</button>
-        </div>
-      )}
+      {!results && <h1>loading</h1>}
+      {review &&
+      <>
+        <button onClick={() => {
+          setReview(null)
+          setResults(null)
+        }}>Want a different game?</button>
+        <Review review={review} setReview={setReview} mode="edit"></Review>
+        <button onClick={postReview}>Submit</button>
+      </>
+      }
     </>
   );
 }

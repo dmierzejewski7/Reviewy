@@ -1,12 +1,12 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import StarRating from "../components/StarRating";
+
+import Review from "../components/Review"
 
 function EditReview() {
   const navigate = useNavigate()
   const { review_id } = useParams();
   const [review, setReview] = useState(null);
-  const [game_title, setGameTitle] = useState(null);
 
   useEffect(() => {
     async function getEditReviewData() {
@@ -16,12 +16,6 @@ function EditReview() {
         if (!response.ok) throw new Error("Failed to fetch review")
         let data = await response.json()
         setReview(data);
-
-        url = `http://localhost:8000/api/game/${data.game_id}`
-        response = await fetch(url)
-        if(!response.ok) throw new Error("Unable to fetch game data")
-        data = await response.json()
-        setGameTitle(data.name)
       } catch (err) {
         console.error(err)
       }
@@ -60,9 +54,14 @@ function EditReview() {
         <button>Back</button>
       </Link>
       {review == null && <div>Failed to fetch review</div>}
-      {review != null && (
-        <div>
-          <h3>Editing: {game_title}</h3>
+      {review != null && <>
+        <Review review={review} setReview={setReview} mode="edit"></Review>
+        <button onClick={putReview}>Submit</button> 
+        </>
+      }
+      {
+        /* <div>
+          <h3>Editing: {game.name}</h3>
           <h3>Rating:</h3>
           <StarRating
             value={review.rating}
@@ -78,9 +77,10 @@ function EditReview() {
               maxLength="255"
             ></textarea>
           </div>
-          <button onClick={putReview}>Submit</button>
-        </div>
-      )}
+          <button onClick={putReview}>Submit</button> 
+          
+        </div> */
+      }
     </>
   );
 }
