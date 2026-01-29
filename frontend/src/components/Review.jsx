@@ -6,8 +6,18 @@ import { useState, useEffect } from "react";
 
 function Review({reviews=null, setReviews, review, setReview=null, mode}) {
     const [game, setGame] = useState(null)
+    const [postDate, setPostDate] = useState(null)
+    const [releaseYear, setReleaseYear] = useState(null)
     
     useEffect(() => {
+        let d = new Date(review.date_posted)
+        d = d.toLocaleString("en-US", {
+            month: "numeric",
+            day: "numeric",
+            year: "numeric"
+        })
+        setPostDate(d)
+
         async function loadGame(game_id) {
             try {
             const response = await fetch(
@@ -17,6 +27,11 @@ function Review({reviews=null, setReviews, review, setReview=null, mode}) {
                 throw new Error(`Unable to fetch game data. Game ID: ${game_id}`);
             const data = await response.json();
             setGame(data)
+            let d = new Date(data.released)
+            d = d.toLocaleString("en-US", {
+                year: "numeric"
+            })
+            setReleaseYear(d)
             } catch (error) {
                 console.error(error);
             }
@@ -40,9 +55,9 @@ function Review({reviews=null, setReviews, review, setReview=null, mode}) {
 
                 {/* Delete Review Button */}
                 <DeleteReview
-                review_id={review.review_id}
-                reviews={reviews}
-                setReviews={setReviews}
+                    review_id={review.review_id}
+                    reviews={reviews}
+                    setReviews={setReviews}
                 ></DeleteReview>
             </div>}
 
@@ -54,7 +69,7 @@ function Review({reviews=null, setReviews, review, setReview=null, mode}) {
                 {/* Published Date Container */}
                 {reviews && <div className="flex flex-col bg-blue-100/70 rounded-md inline-block p-2">
                     <div className="text-xs italic">Released:</div>
-                    <div className="text-xs">{game.released}</div>
+                    <div className="text-xs">{releaseYear}</div>
                 </div>}
 
             </div>
@@ -70,18 +85,20 @@ function Review({reviews=null, setReviews, review, setReview=null, mode}) {
             </div>
 
             {/* Review Description */}
-            {mode=="display" && <div className="bg-blue-100/70 rounded-md inline-block p-2">{review.description}</div>}
+            {mode=="display" && review.description != "" && <div className="bg-blue-100/70 rounded-md inline-block p-2">{review.description}</div>}
             {mode=="edit" && <textarea
-              name="review"
-              id="review"
-              defaultValue={review.description}
-              onChange={(e) => { setReview({ ...review, description: e.target.value })}}
-              maxLength="255"
+                className="bg-blue-100/70 rounded-md inline-block p-2"
+                name="review"
+                id="review"
+                defaultValue={review.description}
+                placeholder="Edit your review here (Optional)"
+                onChange={(e) => { setReview({ ...review, description: e.target.value })}}
+                maxLength="255"
             ></textarea>}
 
             {/* Review Date */}
             {review.date_posted && <div className="flex justify-end">
-                <div className="bg-blue-100/70 rounded-md inline-block p-2 m-2 italic">Last Edited: {review.date_posted}</div>
+                <div className="bg-blue-100/70 rounded-md inline-block p-2 m-2 italic">Last Edited: {postDate}</div>
             </div>}
         </div>}
     </>

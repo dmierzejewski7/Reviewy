@@ -26,12 +26,7 @@ function Home() {
   return (
     <>
       {/* Add Review Button */}
-      <Link
-        className="bg-blue-600 border border-gray-300 border-t-2 rounded-xl p-3 text-gray-50 font-semibold"
-        to={"/AddReview"}
-      >
-        <button>Add</button>
-      </Link>
+      
       {reviews == null && <h1>Loading page</h1>}
       {reviews != null &&
         reviews.map((review) => (

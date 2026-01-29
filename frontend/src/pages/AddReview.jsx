@@ -62,54 +62,76 @@ function AddReview() {
 
   return (
     <>
-      <Link to="/">
-        <button>Back</button>
-      </Link>
-      <h1>Add New Review</h1>
+      <h1
+        className="bg-purple-900/90 rounded-md inline-block p-2 mt-5 font-bold text-white text-3xl"
+      >Add New Review</h1>
+      <br />
 
       {!review && 
       <div>
-        <label htmlFor="gameSearchBar">Title: </label>
+        <label 
+          htmlFor="gameSearchBar"
+          className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 m-2 font-semibold text-xl"
+        >Title</label>
         <input
           type="text"
           placeholder="search game"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           id="gameSearchBar"
+          className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
         />
       </div>
       }
-
       
       {results && results.length === 0 && <div>No Games Found</div>}
       {results && results.length > 0 && (
         <div>
-          <h3>Select a game:</h3>
+          <h3
+            className="bg-purple-100/70 rounded-md inline-block p-2 mt-2 text-lg"
+          >Select a game:</h3>
           {results.map((g) => (
             <div key={g.game_id}>
-              <button onClick={() => {
-                setReview({ 
-                  game_id: g.game_id,
-                  rating: 0,
-                  description: "",
-                  date_posted: null
-                })
-                setSearch("")
-                setResults(null)
-              }}>{g.name}</button>
+              <button
+                onClick={() => {
+                  setReview({ 
+                    game_id: g.game_id,
+                    rating: 0,
+                    description: "",
+                    date_posted: null
+                  })
+                  setSearch("")
+                  setResults(null)
+                }}
+                className="bg-blue-900/70 hover:bg-blue-500 rounded-md inline-block p-2 mt-1 font-semibold text-white text-sm"
+              >{g.name}</button>
             </div>
           ))}
         </div>
       )}
-      {!results && <h1>loading</h1>}
+      {results==null && search!="" && <h1
+        className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
+      >Loading...</h1>}
       {review &&
       <>
-        <button onClick={() => {
-          setReview(null)
-          setResults(null)
-        }}>Want a different game?</button>
+        <button
+          onClick={() => {
+            setReview(null)
+            setResults(null)
+          }}
+          className="bg-blue-900/70 hover:bg-blue-500 rounded-md inline-block p-2 mt-5 font-semibold text-white text-sm"
+        >Select a different game</button>
+        <br />
+        <h2
+          className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
+        >Click on the rating or description to edit your review</h2>
         <Review review={review} setReview={setReview} mode="edit"></Review>
-        <button onClick={postReview}>Submit</button>
+        <div className="flex justify-end mr-12">
+          <button
+            onClick={postReview}
+            className="bg-blue-900/90 hover:bg-blue-500 rounded-md inline-block p-2 font-semibold text-white text-xl"
+          >Submit</button>
+        </div>
       </>
       }
     </>

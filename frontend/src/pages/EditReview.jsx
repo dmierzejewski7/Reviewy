@@ -50,36 +50,26 @@ function EditReview() {
 
   return (
     <>
-      <Link to="/">
-        <button>Back</button>
-      </Link>
-      {review == null && <div>Failed to fetch review</div>}
-      {review != null && <>
-        <Review review={review} setReview={setReview} mode="edit"></Review>
-        <button onClick={putReview}>Submit</button> 
-        </>
-      }
-      {
-        /* <div>
-          <h3>Editing: {game.name}</h3>
-          <h3>Rating:</h3>
-          <StarRating
-            value={review.rating}
-            onChange={(rating) => setReview({ ...review, rating })}
-          />
-          <div>
-            <h3>Review:</h3>
-            <textarea
-              name="review"
-              id="review"
-              defaultValue={review.description}
-              onChange={setDescription}
-              maxLength="255"
-            ></textarea>
+      <h1
+        className="bg-purple-900/90 rounded-md inline-block p-2 mt-5 font-bold text-white text-3xl"
+      >Edit Review</h1>
+      <br />
+      {review == null && <div
+        className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl" 
+      >Loading...</div>}
+      {review != null && 
+        <>
+          <h2
+            className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
+          >Click on the rating or description to edit your review</h2>
+          <Review review={review} setReview={setReview} mode="edit"></Review>
+          <div className="flex justify-end mr-12">
+            <button
+              onClick={putReview}
+              className="bg-blue-900/90 hover:bg-blue-500 rounded-md inline-block p-2 font-semibold text-white text-xl"
+            >Submit</button> 
           </div>
-          <button onClick={putReview}>Submit</button> 
-          
-        </div> */
+        </>
       }
     </>
   );
