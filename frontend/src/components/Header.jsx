@@ -1,30 +1,40 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
 
-function Header() {
+function Header({ query, setQuery }) {
   return (
-    <>
-        <div className="bg-indigo-900 w-full h-26 flex items-center rounded-t-2xl">
-            <img
-                src="/reviewy.png"
-                alt="reviewy"
-                className="h-24 w-32 object-contain m-2"
-            /> 
-            <Link
-                className="bg-blue-600 border border-gray-300 border-t-2 rounded-xl p-3 text-gray-50 font-semibold m-2"
-                to={"/"}
-            >
-                <button>Home</button>
-            </Link>
-            <Link
-                className="bg-blue-600 border border-gray-300 border-t-2 rounded-xl p-3 text-gray-50 font-semibold m-2"
-                to={"/AddReview"}
-            >
-                <button>Add</button>
-            </Link>
-        </div>
-        
-        
-    </>
+    <div className="bg-indigo-900 w-full h-26 flex items-center rounded-t-2xl px-2">
+      <img
+        src="/reviewy.png"
+        alt="reviewy"
+        className="h-24 w-32 object-contain m-2"
+      />
+
+      <Link
+        className="bg-blue-600 border border-gray-300 border-t-2 rounded-xl p-3 text-gray-50 font-semibold m-2"
+        to={"/"}
+      >
+        <button>Home</button>
+      </Link>
+
+      <Link
+        className="bg-blue-600 border border-gray-300 border-t-2 rounded-xl p-3 text-gray-50 font-semibold m-2"
+        to={"/AddReview"}
+      >
+        <button>Add</button>
+      </Link>
+
+      {/* pushes search bar to the right */}
+      <div className="flex-1" />
+
+      {/* Search bar (game title only) */}
+      <input
+        type="text"
+        placeholder="Search review by game title..."
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        className="bg-blue-100/80 rounded-xl p-2 m-2 w-64 outline-none text-black"
+      />
+    </div>
   );
 }
 
