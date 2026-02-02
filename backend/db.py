@@ -34,6 +34,7 @@ def get_review(review_id: int) -> ReviewOut | None:
             rating=review.rating,
             description=review.description,
             date_posted=review.date_posted,
+            custom_background_image=review.custom_background_image,
         )
 
 
@@ -51,6 +52,7 @@ def create_new_review(review_in: ReviewIn) -> ReviewOut:
             rating=review_model.rating,
             description=review_model.description,
             date_posted=review_model.date_posted,
+            custom_background_image=review_model.custom_background_image,
         )
 
 
@@ -65,6 +67,7 @@ def edit_review(review_id: int, review_update: ReviewUpdate) -> ReviewOut | None
 
         review.rating = review_update.rating
         review.description = review_update.description
+        review.custom_background_image = review_update.custom_background_image
 
         db.commit()
         db.refresh(review)
@@ -75,7 +78,10 @@ def edit_review(review_id: int, review_update: ReviewUpdate) -> ReviewOut | None
             rating=review.rating,
             description=review.description,
             date_posted=review.date_posted,
+            custom_background_image=review.custom_background_image,
         )
+
+
 # DELEETE - delete review
 def delete_review(review_id: int) -> bool:
     with SessionLocal() as db:

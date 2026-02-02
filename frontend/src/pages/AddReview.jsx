@@ -18,7 +18,7 @@ function AddReview() {
       if (!response.ok) throw new Error("Failed to search games");
 
       const data = await response.json();
-      
+
       setResults(data.filter(function callback(game, index) {
         if(index < 8)
           return game
@@ -39,10 +39,11 @@ function AddReview() {
           rating: Number(review.rating),
           description: review.description,
           game_id: Number(review.game_id),
+          custom_background_image: review.custom_background_image
         }),
       });
       if (!response.ok) throw new Error("Unable to make post request");
-      
+
       navigate("/");
     } catch (error) {
       console.error(error);
@@ -67,9 +68,9 @@ function AddReview() {
       >Add New Review</h1>
       <br />
 
-      {!review && 
+      {!review &&
       <div>
-        <label 
+        <label
           htmlFor="gameSearchBar"
           className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 m-2 font-semibold text-xl"
         >Title</label>
@@ -83,7 +84,7 @@ function AddReview() {
         />
       </div>
       }
-      
+
       {results && results.length === 0 && <div>No Games Found</div>}
       {results && results.length > 0 && (
         <div>
@@ -94,11 +95,12 @@ function AddReview() {
             <div key={g.game_id}>
               <button
                 onClick={() => {
-                  setReview({ 
+                  setReview({
                     game_id: g.game_id,
                     rating: 0,
                     description: "",
-                    date_posted: null
+                    date_posted: null,
+                    custom_background_image: ""
                   })
                   setSearch("")
                   setResults(null)
@@ -123,13 +125,13 @@ function AddReview() {
         >Select a different game</button>
         <br />
         <h2
-          className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
+          className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl mb-4"
         >Click on the rating or description to edit your review</h2>
         <Review review={review} setReview={setReview} mode="edit"></Review>
         <div className="flex justify-end mr-12">
           <button
             onClick={postReview}
-            className="bg-blue-900/90 hover:bg-blue-500 rounded-md inline-block p-2 font-semibold text-white text-xl"
+            className="bg-blue-900/90 hover:bg-blue-500 rounded-md inline-block p-2 font-semibold text-white text-xl mt-4"
           >Submit</button>
         </div>
       </>

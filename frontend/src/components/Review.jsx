@@ -15,6 +15,7 @@ function Review({
   const [game, setGame] = useState(null);
   const [postDate, setPostDate] = useState(null);
   const [releaseYear, setReleaseYear] = useState(null);
+  const [backgroundImg, setBackgroundImg] = useState(null);
 
   useEffect(() => {
     let d = new Date(review.date_posted);
@@ -46,6 +47,21 @@ function Review({
     loadGame(review.game_id);
   }, []);
 
+  useEffect(() => {
+    if (game != null) {
+      selectBackground()
+    }
+  }, [game]);
+
+  function selectBackground() {
+    console.log(game);
+    if (review.custom_background_image) {
+      setBackgroundImg(review.custom_background_image)
+    } else {
+      setBackgroundImg(game.background_image)
+    };
+  }
+
   return (
     <>
       {/* Entire review container */}
@@ -53,36 +69,52 @@ function Review({
         <div
           className="aspect-16/9 bg-cover bg-center rounded-xl p-4"
           style={{
-            backgroundImage: `url(${game.background_image || "/generic.png"})`,
+            backgroundImage: `url(${backgroundImg || "/generic.png"})`,
           }}
         >
-          {reviews && (
-            <div className="flex justify-end">
-              {/* Edit Button */}
-              <EditReviewButton review_id={review.review_id} />
 
-              {/* Delete Review Button */}
-              <DeleteReview
-                review_id={review.review_id}
-                reviews={reviews}
-                setReviews={setReviews}
-              ></DeleteReview>
-            </div>
-          )}
 
-          {/* Game Title & Game Publish Date Container */}
-          <div className="flex items-center gap-2">
-            <h1 className="bg-blue-100/70 rounded-md inline-block p-2 text-3xl font-semibold max-w-[80%]">
-              {game.name}
-            </h1>
+          {/* Game Title & Custom Image Container*/}
+          <div className="bg-pink-300 flex">
 
-            {/* Published Date Container */}
+            {/* Game Title*/}
+            <div className="flex items-center gap-2 w-full">
+              <h1 className="bg-blue-100/70 rounded-md inline-block p-2 text-3xl font-semibold max-w-[80%]">
+                {game.name}
+              </h1>
+
+             {/* Published Date Container */}
             {reviews && (
               <div className="flex flex-col bg-blue-100/70 rounded-md inline-block p-2">
                 <div className="text-xs italic">Released:</div>
                 <div className="text-xs">{releaseYear}</div>
               </div>
             )}
+
+            {/* Custom Background Image Container / Edit & Delete Buttons */}
+            <div className="flex ml-auto">
+              {mode == "edit" && (
+                <input
+                  onChange={(e) => {
+                    setReview({ ...review, custom_background_image: e.target.value });
+                  }}
+                  placeholder="Upload a custom background image"
+                  className="bg-blue-100/70 rounded-md inline-block p-2"
+                ></input>
+              )}
+              {mode == "display" && (
+                <>
+                  <EditReviewButton review_id={review.review_id}/>
+                  <DeleteReview
+                    review_id={review.review_id}
+                    reviews={reviews}
+                    setReviews={setReviews}
+                  ></DeleteReview>
+                </>
+              )}
+              </div>
+            </div>
+
           </div>
 
           {/* Review Details */}

@@ -35,6 +35,7 @@ function EditReview() {
         body: JSON.stringify({
           rating: review.rating,
           description: review.description,
+          custom_background_image: review.custom_background_image
         }),
       });
       if (!response.ok) throw new Error("Unable to make put request");
@@ -44,10 +45,6 @@ function EditReview() {
     }
   }
 
-  function setDescription(e) {
-    setReview({ ...review, description: e.target.value });
-  }
-
   return (
     <>
       <h1
@@ -55,19 +52,19 @@ function EditReview() {
       >Edit Review</h1>
       <br />
       {review == null && <div
-        className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl" 
+        className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
       >Loading...</div>}
-      {review != null && 
+      {review != null &&
         <>
           <h2
-            className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
+            className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl mb-4"
           >Click on the rating or description to edit your review</h2>
           <Review review={review} setReview={setReview} mode="edit"></Review>
           <div className="flex justify-end mr-12">
             <button
               onClick={putReview}
-              className="bg-blue-900/90 hover:bg-blue-500 rounded-md inline-block p-2 font-semibold text-white text-xl"
-            >Submit</button> 
+              className="bg-blue-900/90 hover:bg-blue-500 rounded-md inline-block p-2 font-semibold text-white text-xl mt-4"
+            >Submit</button>
           </div>
         </>
       }
