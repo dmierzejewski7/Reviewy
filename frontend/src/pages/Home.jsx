@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Review from "../components/Review";
 
 function Home({ query = "" }) {
+    const [loading, setLoading] = useState(true)
   const [reviews, setReviews] = useState(null);
   const [gamesById, setGamesById] = useState({});
 
@@ -23,6 +24,7 @@ function Home({ query = "" }) {
             return [id, game];
           }),
         );
+        setLoading(false)
 
         const map = {};
         for (const [id, game] of entries) {
@@ -48,19 +50,25 @@ function Home({ query = "" }) {
 
   return (
     <>
-      {reviews == null && <h1>Loading page</h1>}
-
-      {filteredReviews != null &&
-        filteredReviews.map((review) => (
-          <div key={review.review_id}>
-            <Review
-              reviews={reviews}
-              setReviews={setReviews}
-              review={review}
-              mode="display"
-            />
-          </div>
-        ))}
+      {loading && <h1
+        className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
+      >Loading...</h1>}
+        {filteredReviews != null &&
+            <div 
+                className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
+            >
+                {filteredReviews.map((review) => (
+                    <div key={review.review_id} className="aspect-16/9">
+                        <Review
+                        reviews={reviews}
+                        setReviews={setReviews}
+                        review={review}
+                        mode="display"
+                        />
+                    </div>
+                ))}
+            </div>
+        }
     </>
   );
 }

@@ -75,11 +75,11 @@ function AddReview() {
         >Title</label>
         <input
           type="text"
-          placeholder="search game"
+          placeholder="Select a game title..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           id="gameSearchBar"
-          className="bg-purple-100/70 rounded-md inline-block p-2 mt-5 text-xl"
+          className="bg-purple-100/70 rounded-xl inline-block p-2 mt-5 text-xl"
         />
       </div>
       }

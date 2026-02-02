@@ -51,7 +51,7 @@ function Review({
       {/* Entire review container */}
       {game && (
         <div
-          className="m-5 min-h-[300px] bg-cover bg-center rounded-xl p-4"
+          className="aspect-16/9 bg-cover bg-center rounded-xl p-4"
           style={{
             backgroundImage: `url(${game.background_image || "/generic.png"})`,
           }}

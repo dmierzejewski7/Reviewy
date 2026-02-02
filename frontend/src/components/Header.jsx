@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 function Header({ query, setQuery }) {
+    const location = useLocation();
+
   return (
-    <div className="bg-indigo-900 w-full h-26 flex items-center rounded-t-2xl px-2">
+    <div className="bg-indigo-900 w-full h-26 flex items-center rounded-t-2xl px-2 mb-6">
       <img
         src="/reviewy.png"
         alt="reviewy"
@@ -27,13 +29,13 @@ function Header({ query, setQuery }) {
       <div className="flex-1" />
 
       {/* Search bar (game title only) */}
-      <input
+      {location.pathname == "/" && <input
         type="text"
         placeholder="Search review by game title..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         className="bg-blue-100/80 rounded-xl p-2 m-2 w-64 outline-none text-black"
-      />
+      />}
     </div>
   );
 }
