@@ -6,6 +6,7 @@ class ReviewIn(BaseModel):
     game_id: int
     rating: int
     description: str
+    custom_background_image: str
 
 
 class ReviewOut(BaseModel):
@@ -14,11 +15,13 @@ class ReviewOut(BaseModel):
     rating: int
     description: str
     date_posted: date
+    custom_background_image: str | None = None
 
 
 class ReviewUpdate(BaseModel):
     rating: int
     description: str
+    custom_background_image: str
 
 
 class GameOut(BaseModel):
