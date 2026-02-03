@@ -73,9 +73,34 @@ function Review({
           }}
         >
 
+          {/* Custom Background Image Container / Edit & Delete Buttons */}
+          <div className="flex">
+            <div className="ml-auto flex">
+              {mode == "edit" && (
+                <input
+                  onChange={(e) => {
+                    setReview({ ...review, custom_background_image: e.target.value });
+                  }}
+                  placeholder="URL for custom background img"
+                  className="bg-blue-100/70 rounded-md inline-block p-2 w-63 mr-2"
+                ></input>
+              )}
+              {mode == "display" && (
+                <>
+                  <EditReviewButton review_id={review.review_id}/>
+                  <DeleteReview
+                    review_id={review.review_id}
+                    reviews={reviews}
+                    setReviews={setReviews}
+                  ></DeleteReview>
+                </>
+              )}
+            </div>
+          </div>
 
-          {/* Game Title & Custom Image Container*/}
-          <div className="bg-pink-300 flex">
+
+          {/* Game Title & Publish Date Container*/}
+          <div className="flex ml-8">
 
             {/* Game Title*/}
             <div className="flex items-center gap-2 w-full">
@@ -90,35 +115,12 @@ function Review({
                 <div className="text-xs">{releaseYear}</div>
               </div>
             )}
-
-            {/* Custom Background Image Container / Edit & Delete Buttons */}
-            <div className="flex ml-auto">
-              {mode == "edit" && (
-                <input
-                  onChange={(e) => {
-                    setReview({ ...review, custom_background_image: e.target.value });
-                  }}
-                  placeholder="Upload a custom background image"
-                  className="bg-blue-100/70 rounded-md inline-block p-2"
-                ></input>
-              )}
-              {mode == "display" && (
-                <>
-                  <EditReviewButton review_id={review.review_id}/>
-                  <DeleteReview
-                    review_id={review.review_id}
-                    reviews={reviews}
-                    setReviews={setReviews}
-                  ></DeleteReview>
-                </>
-              )}
               </div>
-            </div>
 
           </div>
 
           {/* Review Details */}
-          <div className="flex items-center">
+          <div className="flex items-center ml-6 mt-2">
             {mode == "display" && <StarRating value={review.rating} />}
             {mode == "edit" && (
               <StarRating
@@ -130,29 +132,31 @@ function Review({
           </div>
 
           {/* Review Description */}
-          {mode == "display" && review.description != "" && (
-            <div className="bg-blue-100/70 rounded-md inline-block p-2">
-              {review.description}
-            </div>
-          )}
-          {mode == "edit" && (
-            <textarea
-              className="bg-blue-100/70 rounded-md inline-block p-2"
-              name="review"
-              id="review"
-              defaultValue={review.description}
-              placeholder="Edit your review here (Optional)"
-              onChange={(e) => {
-                setReview({ ...review, description: e.target.value });
-              }}
-              maxLength="255"
-            ></textarea>
-          )}
+          <div className="ml-20 mr-20 mt-5">
+            {mode == "display" && review.description != "" && (
+              <div className="bg-gray-100/70 rounded-md inline-block p-2">
+                {review.description}
+              </div>
+            )}
+            {mode == "edit" && (
+              <textarea
+                className="bg-blue-100/70 rounded-md inline-block p-2 w-full"
+                name="review"
+                id="review"
+                defaultValue={review.description}
+                placeholder="Edit your review here (Optional)"
+                onChange={(e) => {
+                  setReview({ ...review, description: e.target.value });
+                }}
+                maxLength="600"
+              ></textarea>
+            )}
+          </div>
 
           {/* Review Date */}
           {review.date_posted && (
             <div className="flex justify-end">
-              <div className="bg-blue-100/70 rounded-md inline-block p-2 m-2 italic">
+              <div className="bg-blue-100/70 rounded-md inline-block p-2 mr-16 mt-6 italic">
                 Last Edited: {postDate}
               </div>
             </div>
