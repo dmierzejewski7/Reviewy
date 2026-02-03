@@ -67,7 +67,7 @@ function Review({
       {/* Entire review container */}
       {game && (
         <div
-          className="aspect-16/9 bg-cover bg-center rounded-xl p-4"
+          className="aspect-16/9 bg-cover bg-center rounded-xl p-4 flex flex-col"
           style={{
             backgroundImage: `url(${backgroundImg || "/generic.png"})`,
           }}
@@ -104,7 +104,7 @@ function Review({
 
             {/* Game Title*/}
             <div className="flex items-center gap-2 w-full">
-              <h1 className="bg-blue-100/70 rounded-md inline-block p-2 text-3xl font-semibold max-w-[80%]">
+              <h1 className="bg-blue-100/70 rounded-md inline-block p-2 text-4xl font-semibold max-w-[80%]">
                 {game.name}
               </h1>
 
@@ -115,7 +115,7 @@ function Review({
                 <div className="text-xs">{releaseYear}</div>
               </div>
             )}
-              </div>
+            </div>
 
           </div>
 
@@ -155,8 +155,8 @@ function Review({
 
           {/* Review Date */}
           {review.date_posted && (
-            <div className="flex justify-end">
-              <div className="bg-blue-100/70 rounded-md inline-block p-2 mr-16 mt-6 italic">
+            <div className="mt-auto flex justify-end">
+              <div className="bg-blue-100/70 rounded-md inline-block p-2 mr-8 mb-8 mt-6 italic w-fit">
                 Last Edited: {postDate}
               </div>
             </div>
