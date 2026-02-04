@@ -55,10 +55,10 @@ function Home({ query = "" }) {
       >Loading...</h1>}
         {filteredReviews != null &&
             <div 
-                className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
+                className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch"
             >
                 {filteredReviews.map((review) => (
-                    <div key={review.review_id} className="aspect-16/9">
+                    <div key={review.review_id} className="aspect-16/9 w-full">
                         <Review
                         reviews={reviews}
                         setReviews={setReviews}
