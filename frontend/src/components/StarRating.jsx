@@ -1,4 +1,4 @@
-function StarRating({ value = 0, onChange, max = 5 }) {
+function StarRating({ mode, value=0, max=5, onChange }) {  
   return (
     <div className="bg-blue-100/70 rounded-md w-fit m-2 text-3xl" >
       {[...Array(max)].map((_, i) => {
@@ -7,7 +7,7 @@ function StarRating({ value = 0, onChange, max = 5 }) {
           return(
             <span
               key={ratingValue}
-              onClick={() => onChange && onChange(ratingValue)}
+              onClick={() => mode == "edit" && onChange(ratingValue)}
               style={{
                 cursor: onChange ? "pointer" : "default",
                 color: isActive ? "gold" : "gray",
