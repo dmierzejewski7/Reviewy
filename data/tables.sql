@@ -10,5 +10,5 @@ CREATE TABLE reviews(
     custom_background_image TEXT
 );
 
-INSERT INTO reviews (game_id, rating, description)
-VALUES (3498, 4, 'Cool game');
+
+
